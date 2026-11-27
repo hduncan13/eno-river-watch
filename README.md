@@ -1,2 +1,4 @@
-# eno-river-watch
-Independent conservation, education, and development tracking for the Eno River watershed.
+# Eno River Watch — website starter
+Open index.html with an internet connection. To publish, create a GitHub repository, upload index.html and projects.json, enable GitHub Pages from the main branch root, then connect a domain you own if desired. No hosting or domain has been purchased or configured.
+
+The editor stores edits in the visitor's browser, not a shared database. Export reviewed records as projects.json and replace the repository copy to publish them. This is not an authenticated admin system. No starter proposals are fabricated. Source feeds load in the browser; upstream service availability, CORS and schema must be tested before public launch. Durham case points include historical cases and are unreviewed. Optional overlays are limited to 1000 features. Orange development cases require manual review/import. USGS Eno-named HUC12 units are not a complete validated watershed boundary. Verify the drainage delineation and parcel intersections before assigning watershed status. Set up shared database/authentication in a later release.

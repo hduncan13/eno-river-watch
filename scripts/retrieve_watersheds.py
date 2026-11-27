@@ -17,19 +17,11 @@ def main():
     for site in json.loads((ROOT/'watershed-outlets.json').read_text()):
         url=API+'?'+urllib.parse.urlencode({'lat':site['lat'],'lon':site['lon']})
         with urllib.request.urlopen(url,timeout=180) as r: raw=json.load(r)
-                print("USGS response preview:")
-        print(json.dumps(raw, indent=2)[:12000])
-
-        (OUT / (site['id'] + '-raw.json')).write_text(
-            json.dumps(raw, indent=2)
-        )
-
-        matches = list(features(raw))
-        if len(matches) != 1:
-            raise ValueError(
-                f"{site['id']}: expected one global watershed, "
-                f"found {len(matches)}"
-            )
+        print("USGS response preview:", flush=True)
+        print(json.dumps(raw, indent=2)[:12000], flush=True)
+        (OUT / (site['id'] + '-raw.json')).write_text(json.dumps(raw, indent=2))
+        matches=list(features(raw))
+        if len(matches)!=1: raise ValueError(f"{site['id']}: expected one global watershed, found {len(matches)}")
         f=matches[0]; g=shape(f['geometry'])
         if g.is_empty or not g.is_valid or g.geom_type not in ('Polygon','MultiPolygon'): raise ValueError('Invalid polygon')
         x,y,X,Y=g.bounds
